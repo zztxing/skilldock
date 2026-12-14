@@ -36,9 +36,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| `SkillDock-桌面版-vX.Y.Z-安装版.exe` | **独立桌面软件**，双击安装，带原生窗口（推荐） |
-| `SkillDock-桌面版-vX.Y.Z-便携版.exe` | 免安装单文件 exe，双击即用 |
-| `SkillDock-Setup-vX.Y.Z.exe` | 浏览器版安装向导（用系统浏览器打开界面） |
+| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | **独立桌面软件**，双击安装，带原生窗口（推荐） |
+| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | 免安装单文件 exe，双击即用 |
+| `SkillDock-Browser-vX.Y.Z-Setup.exe` | 浏览器版安装向导（用系统浏览器打开界面） |
 
 - 支持 Windows 10 / 11 64 位，**不需要 Python、不需要联网**。
 - 每个版本都有独立 Release，历史版本可回退下载。
