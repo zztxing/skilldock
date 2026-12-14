@@ -1,0 +1,48 @@
+{
+  "name": "skilldock-desktop",
+  "productName": "SkillDock",
+  "version": "2.0.0",
+  "description": "本地 Skill 管理控制台 · 桌面版",
+  "author": "沐风",
+  "main": "main.js",
+  "build": {
+    "appId": "com.skilldock.desktop",
+    "productName": "SkillDock",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "icon": "app/assets/logo.ico",
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "artifactName": "SkillDock-${version}-便携版.${ext}"
+    },
+    "portable": {
+      "unpackDirName": "SkillDock"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "app/assets/logo.ico",
+      "uninstallerIcon": "app/assets/logo.ico",
+      "shortcutName": "SkillDock"
+    },
+    "compression": "maximum"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  }
+}

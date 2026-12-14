@@ -1,0 +1,33 @@
+# 运行时数据 / 用户配置（留在本机，不入库）
+data/
+downloads/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 构建产物（安装包通过 GitHub Release 分发，不入库）
+_build/deps/
+_build/dist/
+_build/work/
+_build/tmp/
+_build/build/
+_build/payload/
+_build/install_test/
+_build/version_info_*.txt
+_build/desktop/node_modules/
+_build/desktop/dist/
+_build/desktop/build/
+_build/desktop/backend/
+_build/desktop/install_test/
+_build/*.png
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillDock · 本地 Skill 控制台</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<!-- ============ SVG 图标库 ============ -->
+<svg class="svg-defs" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.14.61.66 1.05 1.28 1.07H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/><path d="m19 17 .8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <!-- 背景光晕 -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ============ 侧栏 ============ -->
+  <aside class="sidebar">
+    <div class="brand" id="brandBtn">
+      <img class="brand-mark" src="/logo.png" alt="SkillDock Logo">
+      <div class="brand-text"><b>SkillDock</b><small>SKILL CONTROL CENTER</small></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="dashboard"><svg><use href="#i-grid"/></svg><span>总览</span><i class="nav-dot"></i></button>
+      <button class="nav-item" data-view="library"><svg><use href="#i-layers"/></svg><span>技能库</span><em id="navSkillCount">0</em></button>
+      <button class="nav-item" data-view="agents"><svg><use href="#i-box"/></svg><span>智能体</span></button>
+      <button class="nav-item" data-view="discover"><svg><use href="#i-compass"/></svg><span>发现</span><i class="nav-spark"></i></button>
+      <button class="nav-item" data-view="settings"><svg><use href="#i-settings"/></svg><span>设置</span></button>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <div class="side-label">快速投递区 · 拖技能到这里</div>
+    <div class="side-drops" id="sideDrops"></div>
+
+    <div class="side-foot">
+      <div class="side-status"><span class="pulse-dot"></span><span>本地服务已连接</span></div>
+      <div class="side-meta">v<span id="appVersion">—</span> · 沐风Design · <span id="scanTime">—</span> 扫描</div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="crumb" id="crumb"><span>SkillDock</span><svg><use href="#i-chevron"/></svg><b>总览</b></div>
+      </div>
+      <div class="topbar-brand" title="由 沐风Design 设计"><span class="tb-star">✦</span> 沐风<span>Design</span></div>
+      <div class="topbar-right">
+        <div class="global-search">
+          <svg><use href="#i-search"/></svg>
+          <input id="globalSearch" type="text" placeholder="搜索本地 Skill，回车进入技能库…" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="切换深浅色"><svg><use href="#i-sun"/></svg></button>
+        <button class="icon-btn refresh-btn" id="refreshBtn" title="重新扫描"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <div class="view-wrap">
+      <!-- ---------- 总览 ---------- -->
+      <section class="view active" id="view-dashboard">
+        <div class="dash-hero">
+          <div class="hero-copy reveal" style="--d:0">
+            <div class="eyebrow"><span class="eyebrow-line"></span> LOCAL SKILL CONTROL CENTER</div>
+            <h1>你的 Skills，<br><span class="grad-text">一处掌控</span><i class="hero-dot">.</i></h1>
+            <p>把分散在各智能体里的技能，统一查看、分类、推送和安装。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="library">浏览技能库 <svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-ghost" data-goto="discover"><svg><use href="#i-spark"/></svg> 发现新技能</button>
+            </div>
+          </div>
+          <div class="hero-card reveal" style="--d:1">
+            <div class="hero-card-top"><span>SKILLS INDEX</span><svg class="more"><use href="#i-info"/></svg></div>
+            <div class="hero-card-num"><span id="heroTotal">0</span><small>个已收录技能</small></div>
+            <div class="hero-card-sub"><span class="up-badge" id="heroAgentBadge">+0</span> 来自 <b id="heroAgents">0</b> 个已接入的智能体</div>
+            <svg class="wave" viewBox="0 0 420 120" preserveAspectRatio="none">
+              <defs><linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="wave-area" d="M0 92 C 40 88, 60 70, 90 76 S 140 96, 170 80 S 220 48, 250 62 S 300 88, 330 66 S 380 30, 420 42 L420 120 L0 120Z" fill="url(#waveFill)"/>
+              <path class="wave-line" d="M0 92 C 40 88, 60 70, 90 76 S 140 96, 170 80 S 220 48, 250 62 S 300 88, 330 66 S 380 30, 420 42"/>
+            </svg>
+            <div class="hero-card-glow"></div>
+          </div>
+        </div>
+
+        <div class="bento">
+          <div class="card card-chart reveal" style="--d:2">
+            <div class="card-head"><div><span class="card-kicker">DISTRIBUTION</span><h3>技能分类分布</h3></div><span class="card-tag" id="catCountTag">0 类</span></div>
+            <div class="chart-body">
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 160 160" id="donut"></svg>
+                <div class="donut-center"><b id="donutTotal">0</b><small>总计</small></div>
+              </div>
+              <div class="legend" id="legend"></div>
+            </div>
+            <div class="chart-foot" id="chartFoot"></div>
+          </div>
+
+          <div class="card card-agents reveal" style="--d:3">
+            <div class="card-head"><div><span class="card-kicker">CONNECTED</span><h3>已接入智能体</h3></div>
+              <button class="mini-link" data-goto="agents">管理 <svg><use href="#i-chevron"/></svg></button></div>
+            <div class="agent-strip" id="agentStrip"></div>
+            <div class="agent-strip-foot"><span class="pulse-dot sm"></span> 实时读取本机目录 · 点击徽章可筛选该智能体的技能</div>
+          </div>
+
+          <div class="stat-card reveal" style="--d:4"><div class="stat-icon blue"><svg><use href="#i-layers"/></svg></div><b class="count" id="statSkills">0</b><span>技能总数</span><small>全部来源</small></div>
+          <div class="stat-card reveal" style="--d:5"><div class="stat-icon purple"><svg><use href="#i-box"/></svg></div><b class="count" id="statAgents">0</b><span>接入智能体</span><small id="statAgentsSub">—</small></div>
+          <div class="stat-card reveal" style="--d:6"><div class="stat-icon mint"><svg><use href="#i-folder"/></svg></div><b class="count" id="statFiles">0</b><span>文件总数</span><small id="statSize">—</small></div>
+
+          <div class="card card-activity reveal" style="--d:7">
+            <div class="card-head"><div><span class="card-kicker">ACTIVITY</span><h3>最近操作</h3></div><svg class="head-icon"><use href="#i-clock"/></svg></div>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+
+          <div class="card card-recent reveal" style="--d:8">
+            <div class="card-head"><div><span class="card-kicker">RECENTLY UPDATED</span><h3>最近更新的技能</h3></div>
+              <button class="mini-link" data-goto="library">全部 <svg><use href="#i-chevron"/></svg></button></div>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+
+          <div class="card card-tip reveal" style="--d:9">
+            <div class="tip-orb"></div>
+            <div class="tip-badge"><svg><use href="#i-bolt"/></svg> PRO TIP</div>
+            <h3>把技能「拖」给另一个智能体</h3>
+            <p>在技能库里按住任意卡片，拖到左侧的智能体投递区，即可完成跨端推送，无需手动复制目录。</p>
+            <button class="btn btn-white" data-goto="library">试试看 <svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 技能库 ---------- -->
+      <section class="view" id="view-library">
+        <div class="page-head reveal">
+          <div><span class="card-kicker">LIBRARY</span><h2>技能库<span class="page-count" id="libCount">0</span></h2>
+            <p>所有本地与智能体上的 Skill，按分类整理，支持搜索、详情、推送与卸载。</p></div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost" id="localInstallBtn"><svg><use href="#i-plus"/></svg> 从本地安装</button>
+            <button class="btn btn-primary" data-goto="discover"><svg><use href="#i-download"/></svg> 从网络安装</button>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="filter-search"><svg><use href="#i-search"/></svg><input id="libSearch" placeholder="搜索名称、介绍、作者…" autocomplete="off"><button class="clear-btn" id="clearSearch"><svg><use href="#i-x"/></svg></button></div>
+          <select id="agentFilter" class="select"><option value="">全部智能体</option></select>
+          <select id="sortBy" class="select"><option value="name">按名称</option><option value="mtime">按更新时间</option><option value="agent">按智能体</option><option value="category">按分类</option></select>
+          <button class="chip merge-chip" id="mergeBtn" title="同名技能可能装在多个智能体上，合并后只显示一条">合并同名 <em id="dupCount">0</em></button>
+          <button class="icon-btn square refresh-btn" id="resetFilter" title="重置筛选"><svg><use href="#i-refresh"/></svg></button>
+        </div>
+        <div class="chips" id="catChips"></div>
+
+        <div class="lib-hint" id="libHint">
+          <span class="lh-icon"><svg><use href="#i-bolt"/></svg></span>
+          <span class="lh-body"><b>贴士</b>拖动技能卡片到左侧的<b>智能体投递区</b>即可跨端推送，点击卡片可查看完整介绍。</span>
+          <span class="lh-shine" aria-hidden="true"></span>
+        </div>
+        <div class="skill-grid" id="skillGrid"></div>
+        <div class="empty" id="libEmpty" hidden><div class="empty-orb"></div><h3>没有找到匹配的技能</h3><p>换个关键词，或重置筛选条件试试。</p><button class="btn btn-ghost" id="emptyReset">重置筛选</button></div>
+      </section>
+
+      <!-- ---------- 智能体 ---------- -->
+      <section class="view" id="view-agents">
+        <div class="page-head reveal">
+          <div><span class="card-kicker">ADAPTERS</span><h2>智能体接入</h2>
+            <p>每个智能体对应一组本地 Skill 目录。路径可以修改，未创建的目录可一键新建。</p></div>
+          <div class="page-head-actions"><button class="btn btn-ghost" id="discoverLocalBtn"><svg><use href="#i-search"/></svg> 扫描未接管的目录</button><button class="btn btn-primary" id="saveAgentsBtn"><svg><use href="#i-check"/></svg> 保存配置</button></div>
+        </div>
+        <div class="discover-panel" id="discoverPanel" hidden></div>
+        <div class="section-label">本机主要智能体 <span id="featuredCount"></span></div>
+        <div class="agent-grid" id="agentGridFeatured"></div>
+        <div class="section-label">其他来源 <span id="otherCount"></span></div>
+        <div class="agent-grid" id="agentGridOther"></div>
+      </section>
+
+      <!-- ---------- 发现 ---------- -->
+      <section class="view" id="view-discover">
+        <div class="discover-hero reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DISCOVER & INSTALL</div>
+          <h2>找到下一个<br><span class="grad-text">好用的 Skill</span><i class="hero-dot">.</i></h2>
+          <p>搜索 SkillHub 社区与 GitHub 资源，一键下载并安装到指定的智能体。</p>
+          <div class="market-search">
+            <svg><use href="#i-search"/></svg>
+            <input id="marketInput" placeholder="试试：PDF、Excel、前端设计、视频剪辑…" autocomplete="off">
+            <button class="btn btn-primary" id="marketBtn">搜索 <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="market-sources" id="marketSources">
+            <button class="source-chip active" data-src="skillhub">SkillHub 社区</button>
+            <button class="source-chip" data-src="github">GitHub 仓库</button>
+            <button class="source-chip" data-src="featured">精选资源</button>
+          </div>
+          <div class="quick-terms" id="quickTerms"></div>
+        </div>
+        <div class="discover-target">
+          <span>安装到</span>
+          <select id="marketTarget" class="select"></select>
+          <span class="target-note" id="marketTargetNote"></span>
+        </div>
+        <div class="market-status" id="marketStatus"></div>
+        <div class="market-grid" id="marketGrid"></div>
+
+        <div class="card local-install reveal">
+          <div class="card-head"><div><span class="card-kicker">LOCAL SOURCE</span><h3>从本地文件 / 链接安装</h3></div><svg class="head-icon"><use href="#i-folder"/></svg></div>
+          <div class="local-form">
+            <select id="localKind" class="select"><option value="dir">本地文件夹</option><option value="zip">本地 ZIP 包</option><option value="url">远程 ZIP 链接</option></select>
+            <input id="localValue" class="text-input" placeholder="完整路径，例如 D:\AI\skills\my-skill 或 https://…/skill.zip">
+            <input id="localName" class="text-input short" placeholder="安装名（可选）">
+            <button class="btn btn-primary" id="localInstallGo">安装 <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="form-note">目录或压缩包内需包含 SKILL.md；安装前会做路径安全校验，同名技能会先询问是否覆盖。</p>
+        </div>
+      </section>
+
+      <!-- ---------- 设置 ---------- -->
+      <section class="view" id="view-settings">
+        <div class="page-head reveal"><div><span class="card-kicker">SETTINGS</span><h2>设置与回收站</h2><p>主题、默认安装目标、已移除技能的恢复，以及完整操作日志。</p></div></div>
+        <div class="settings-grid">
+          <div class="card span2 reveal desk-only" id="deskPrefs" style="--d:0">
+            <div class="card-head"><div><span class="card-kicker">DESKTOP PREFERENCES</span><h3>桌面软件设置</h3></div><span class="card-tag" id="deskVerTag">—</span></div>
+            <div class="desk-prefs-grid">
+              <label class="desk-toggle"><span class="dt-text"><b>开机自动启动</b><small>登录 Windows 后自动运行 SkillDock</small></span><input type="checkbox" id="prefAutoLaunch"><i></i></label>
+              <label class="desk-toggle"><span class="dt-text"><b>关闭时缩到托盘</b><small>点关闭按钮隐藏到托盘而非退出</small></span><input type="checkbox" id="prefTray" checked><i></i></label>
+              <label class="desk-toggle"><span class="dt-text"><b>启动时最小化</b><small>启动后直接缩到系统托盘</small></span><input type="checkbox" id="prefStartMin"><i></i></label>
+              <label class="desk-toggle"><span class="dt-text"><b>启动自动扫描</b><small>关闭后启动仅加载上次结果，更快打开</small></span><input type="checkbox" id="prefAutoScan" checked><i></i></label>
+              <label class="desk-toggle"><span class="dt-text"><b>界面动效</b><small>入场、悬停、页面切换动画</small></span><input type="checkbox" id="prefAnim" checked><i></i></label>
+              <label class="desk-toggle"><span class="dt-text"><b>启动时检查更新</b><small>联网核对是否有新版本</small></span><input type="checkbox" id="prefUpdate" checked><i></i></label>
+            </div>
+            <div class="desk-scan-row">
+              <span class="dsr-text"><b>技能索引</b><small id="deskScanInfo">下次启动时扫描 · 也可随时手动刷新</small></span>
+              <button class="btn btn-ghost refresh-btn" id="deskScanNow"><svg><use href="#i-refresh"/></svg> 立即刷新技能</button>
+            </div>
+            <div class="desk-paths">
+              <div class="desk-path"><label>安装目录</label><code id="deskInstall">—</code><button class="mini-link" id="deskOpenInstall">打开</button></div>
+              <div class="desk-path"><label>下载目录</label><code id="deskDownload">—</code><button class="mini-link" id="deskChooseDownload">更改</button></div>
+            </div>
+            <div class="desk-actions">
+              <button class="btn btn-ghost" id="deskRestart">重启软件</button>
+              <button class="btn btn-ghost danger" id="deskQuit">退出软件</button>
+              <span class="install-hint" id="deskHint">设置自动保存</span>
+            </div>
+          </div>
+          <div class="card span2 reveal" style="--d:1" id="setAgentsCard">
+            <div class="card-head"><div><span class="card-kicker">AGENTS</span><h3>接入的智能体</h3></div>
+              <button class="mini-link" data-goto="agents">管理全部 <svg><use href="#i-chevron"/></svg></button></div>
+            <div class="set-agents" id="setAgentsList"></div>
+            <p class="set-agents-note">这里显示本机已接入的智能体及其 Skill 目录状态。新增、修改路径或设为默认目标，请到「智能体」页面管理。</p>
+          </div>
+          <div class="card reveal" style="--d:1">
+            <div class="card-head"><div><span class="card-kicker">APPEARANCE</span><h3>外观偏好</h3></div></div>
+            <div class="setting-row"><div><b>界面主题</b><small>浅色柔和渐变 / 深色科幻</small></div>
+              <div class="theme-switch"><button data-theme-set="light" class="active"><svg><use href="#i-sun"/></svg> 浅色</button><button data-theme-set="dark"><svg><use href="#i-moon"/></svg> 深色</button></div></div>
+            <div class="setting-row"><div><b>动效</b><small>入场、悬停、页面切换动画</small></div><button class="toggle on" id="motionToggle"><span></span></button></div>
+            <div class="setting-row"><div><b>默认安装目标</b><small>从网络安装时的默认落点</small></div><select id="defaultAgent" class="select"></select></div>
+          </div>
+          <div class="card reveal" style="--d:2">
+            <div class="card-head"><div><span class="card-kicker">SAFETY</span><h3>安全说明</h3></div><svg class="head-icon"><use href="#i-shield"/></svg></div>
+            <ul class="safety-list">
+              <li><svg><use href="#i-check"/></svg><span>删除操作一律移入本地回收站，可随时恢复</span></li>
+              <li><svg><use href="#i-check"/></svg><span>内置 / 只读目录禁止删除，只能向外推送</span></li>
+              <li><svg><use href="#i-check"/></svg><span>所有写入路径都校验在已配置目录内</span></li>
+              <li><svg><use href="#i-check"/></svg><span>解压 ZIP 时校验路径遍历，拒绝非法成员</span></li>
+              <li><svg><use href="#i-check"/></svg><span>服务仅监听 127.0.0.1，不对外暴露</span></li>
+            </ul>
+          </div>
+          <div class="card span2 reveal" style="--d:3">
+            <div class="card-head"><div><span class="card-kicker">RECYCLE BIN</span><h3>回收站</h3></div><span class="card-tag" id="backupTag">0 项</span></div>
+            <div class="backup-list" id="backupList"></div>
+          </div>
+          <div class="card span2 reveal" style="--d:4">
+            <div class="card-head"><div><span class="card-kicker">ACTIVITY LOG</span><h3>操作日志</h3></div><button class="mini-link" id="reloadLogs">刷新 <svg><use href="#i-chevron"/></svg></button></div>
+            <div class="log-list" id="logList"></div>
+          </div>
+          <div class="card span2 install-card reveal" style="--d:5">
+            <div class="card-head"><div><span class="card-kicker">INSTALLATION</span><h3>安装信息与下载目录</h3></div><span class="card-tag" id="appVerTag">v—</span></div>
+            <div class="install-main">
+              <div class="install-logo"><img src="/logo.png" alt="SkillDock Logo"><span>LOGO</span></div>
+              <div class="install-rows">
+                <div class="install-row"><label>软件版本</label><code id="metaVersion">—</code><small id="metaBuild">—</small><button class="mini-link" id="checkUpdate">检查更新</button></div>
+                <div class="install-row update-row" id="updateRow" hidden><label>最新版本</label><code id="updateLatest">—</code><span id="updateMsg"></span><button class="mini-link" id="openRelease" hidden>前往下载</button></div>
+                <div class="install-row"><label>安装目录</label><code id="metaInstall">—</code><button class="mini-link" id="openInstall">打开目录</button></div>
+                <div class="install-row"><label>下载目录</label><code id="metaDownload">—</code><button class="mini-link" id="openDownload">打开目录</button></div>
+              </div>
+            </div>
+            <div class="install-edit">
+              <input id="downloadDirInput" class="text-input" placeholder="自定义下载目录（绝对路径），留空保持当前设置">
+              <button class="btn btn-ghost" id="saveDownloadDir">更改下载目录</button>
+              <span class="install-hint" id="downloadCount">—</span>
+              <button class="mini-link quit-link" id="quitApp">退出本地服务</button>
+            </div>
+          </div>
+          <div class="card span2 about-card reveal" style="--d:6">
+            <img class="about-mark" src="/logo.png" alt="SkillDock Logo">
+            <div><h3>SkillDock <em id="aboutVer">v—</em></h3>
+              <p>本地 Skill 控制台 · 零依赖 Python 标准库后端 + 原生前端 · 数据全部留在本机</p>
+              <p class="about-by">✦ 由 <b>沐风Design</b> 设计 · <span id="aboutVerBy">v—</span></p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ============ 详情抽屉 ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><span class="card-kicker">SKILL DETAIL</span><button class="icon-btn" id="drawerClose"><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- ============ 模态框 ============ -->
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<div class="modal" id="modal"><div class="modal-head" id="modalHead"></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div>
+
+<!-- ============ Toast / 拖拽遮罩 ============ -->
+<div class="toast-layer" id="toastLayer"></div>
+<div class="drag-hint" id="dragHint"><svg><use href="#i-copy"/></svg> 松手即可推送到 <b id="dragHintName"></b></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
