@@ -596,9 +596,19 @@ def check_update() -> dict:
         result["published"] = str(data.get("published_at") or "")[:10]
         result["notes"] = str(data.get("body") or "")[:600]
         assets = data.get("assets") or []
-        # 优先挑安装版 exe，其次任意 exe
-        exe = next((a for a in assets if str(a.get("name", "")).lower().endswith("安装版.exe")), None) \
-             or next((a for a in assets if str(a.get("name", "")).lower().endswith(".exe")), None)
+        # 优先挑「桌面版安装版」exe（GitHub 会把中文名规范化成 '-'，故按英文名识别），
+        # 其次桌面便携版、浏览器版，最后任意 exe。避免误选浏览器版。
+        def _pick(keys):
+            for a in assets:
+                n = str(a.get("name", "")).lower()
+                if n.endswith(".exe") and all(k in n for k in keys):
+                    return a
+            return None
+        exe = (_pick(["desktop", "setup"])
+               or _pick(["desktop", "portable"])
+               or next((a for a in assets if str(a.get("name", "")).lower().endswith("安装版.exe")), None)
+               or _pick(["browser", "setup"])
+               or next((a for a in assets if str(a.get("name", "")).lower().endswith(".exe")), None))
         if exe:
             result["asset"] = str(exe.get("browser_download_url") or "")
         result["page"] = str(data.get("html_url") or page)
