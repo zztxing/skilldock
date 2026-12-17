@@ -805,7 +805,7 @@ function bind() {
   $('#checkUpdate').onclick = async () => {
     const b = $('#checkUpdate');
     b.disabled = true; const old = b.textContent; b.textContent = '检查中…';
-    try { showUpdate((await api('/api/update/check', {})).data); toast('更新检查完成'); }
+    try { showUpdate(await api('/api/update/check', {})); toast('更新检查完成'); }
     catch (e) { toast(e.message, 'err'); }
     finally { b.disabled = false; b.textContent = old; }
   };
@@ -943,6 +943,24 @@ async function initDesktop() {
 
 /* ---------------- 启动 ---------------- */
 async function init() {
+  // 国际化：从 localStorage / 后端设置恢复语言，启动 DOM 自动翻译
+  try {
+    const I = window.SD_I18N;
+    if (I) {
+      let lang = I.detect();
+      try {
+        const cfg = await api('/api/settings');
+        if (cfg.data && cfg.data.lang && ['zh-CN','en','zh-TW'].includes(cfg.data.lang)) lang = cfg.data.lang;
+      } catch (e) {}
+      I.setLang(lang, false);
+      I.observe();
+      $$('#langSwitch [data-lang-active]').forEach(b => b.onclick = () => {
+        I.setLang(b.dataset.langActive);
+        if (S.state) { renderAll(); marketSearch(S.marketQ || ''); }
+      });
+      window.sdLangChanged = () => { if (S.state) { renderAll(); } };
+    }
+  } catch (e) { console.warn('i18n init failed', e); }
   setTheme(S.theme);
   if (localStorage.getItem('sd-motion') === '0') {
     $('#motionToggle').classList.remove('on'); document.body.classList.add('no-motion');

@@ -808,9 +808,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if p in ("/", "/index.html"):
                 return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-            if p in ("/app.css", "/app.js", "/favicon.svg"):
+            if p in ("/app.css", "/app.js", "/i18n.js", "/favicon.svg"):
                 f = STATIC / p.lstrip("/")
                 ct = {"app.css": "text/css; charset=utf-8", "app.js": "application/javascript; charset=utf-8",
+                      "i18n.js": "application/javascript; charset=utf-8",
                       "favicon.svg": "image/svg+xml"}.get(p.lstrip("/"), "text/plain; charset=utf-8")
                 return self._send(200, f.read_bytes(), ct)
             if p.startswith("/icons/"):
@@ -888,15 +889,16 @@ class Handler(BaseHTTPRequestHandler):
                 threading.Timer(0.45, lambda: os._exit(0)).start()
                 return self.ok({"message": "本地服务已停止"})
             if p == "/api/settings":
-                data = dict(b.get("data") or b)
-                if data.get("downloadDir"):
-                    data["downloadDir"] = set_download_dir(data["downloadDir"])
-                else:
-                    old_dl = read_json(SETTINGS_FILE, {}).get("downloadDir")
-                    if old_dl:
-                        data["downloadDir"] = old_dl
+                # 合并式写入：主题 / 默认目标 / 语言 / 下载目录互不覆盖
+                patch = dict(b.get("data") or b)
+                data = read_json(SETTINGS_FILE, {})
+                if not isinstance(data, dict):
+                    data = {}
+                data.update(patch)
+                if patch.get("downloadDir"):
+                    data["downloadDir"] = set_download_dir(patch["downloadDir"])
                 write_json(SETTINGS_FILE, data)
-                return self.ok({"downloadDir": str(DOWNLOADS)})
+                return self.ok({"downloadDir": str(DOWNLOADS), "data": data})
             return self.fail("Not Found", 404)
         except FileExistsError as e:
             return self._send(409, jdump({"ok": False, "conflict": True, "error": f"目标已存在同名 Skill：{e}"}))

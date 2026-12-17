@@ -1,152 +1,151 @@
-# SkillDock · 本地 Skill 控制台
+# SkillDock — Local Skill Console
 
-> 一个跑在本机的 AI 智能体技能（Skill）管理软件。把分散在各个智能体里的技能目录统一接进一个界面：查看、分类、推送、卸载，以及从网络搜索并一键安装。
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English**
+
+> A desktop app that brings every AI agent's skills on your machine into one place. Scan, organize, search, push, remove and install skills — all locally, with nothing uploaded.
 >
-> **零依赖**：后端只用 Python 标准库，前端是原生 HTML/CSS/JS，不联网上传任何本地数据。
+> **Zero dependencies**: Python standard-library backend + vanilla HTML/CSS/JS frontend. Works offline. Available in **Simplified Chinese / English / Traditional Chinese** (switch anytime in Settings).
 >
-> ✦ 由 **沐风Design** 设计
+> ✦ Designed by **Mufeng Design**
 
 ![SkillDock](assets/SkillDock-S-Transparent-source.png)
 
 ---
 
-## 界面一览
+## What it looks like
 
 <p align="center">
-  <img src="docs/screenshots/01-overview.png" alt="总览" width="720">
+  <img src="docs/screenshots/01-overview.png" alt="Overview" width="720">
 </p>
 
-一屏掌握全部技能：渐变数字卡、分类环形图、已接入智能体、快捷投递区。
+One screen for everything: gradient stat cards, a category donut chart, connected agents, and a quick drop zone.
 
-## ⭐ 核心亮点：拖拽式跨智能体推送
+## ⭐ Highlight: drag-and-drop skill pushing
 
-**像拖文件一样，把技能从一个智能体「拖」到另一个智能体**——这是 SkillDock 最省事的功能。按住任意技能卡片，拖到左侧目标智能体图标上，目标项会高亮并提示「松手即可推送」，松手即完成复制。源技能不变，同名冲突会先确认。
+**Drag a skill from one agent to another like a file.** Hold any skill card in the Library, drag it onto an agent icon on the left — the target lights up with a "Release to push" hint — and drop. The skill is copied over, the source stays untouched, and name conflicts ask before overwriting.
 
 <p align="center">
-  <img src="docs/screenshots/03-drag-hover.png" alt="拖拽推送" width="720">
+  <img src="docs/screenshots/03-drag-hover.png" alt="Drag to push" width="720">
 </p>
 
-更多功能与完整图文教学（技能库、推送弹窗、详情抽屉、设置、深色模式）见 **[使用指南](docs/使用指南.md)**。
+Full walkthrough (Library, push dialog, detail drawer, Discover market, Settings, dark mode): see the **[User Guide](docs/USER-GUIDE.md)** (中文: [使用指南](docs/使用指南.md)).
+
+### 🌐 Multilingual UI
+
+Switch interface language at **Settings → Appearance → Interface Language**: 简体中文 / English / 繁體中文. Your choice is remembered across restarts. The whole UI — navigation, buttons, dialogs, tooltips and status messages — is translated live.
 
 ---
 
-## 下载安装（推荐）
+## Download (recommended)
 
-到 [Releases 页面](../../releases/latest) 下载最新版，选择其一：
+Grab the latest build from [Releases](../../releases/latest):
 
-| 文件 | 说明 |
+| File | Description |
 |---|---|
-| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | **独立桌面软件**，双击安装，带原生窗口（推荐） |
-| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | 免安装单文件 exe，双击即用 |
-| `SkillDock-Browser-vX.Y.Z-Setup.exe` | 浏览器版安装向导（用系统浏览器打开界面） |
+| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | **Standalone desktop app**, native window (recommended) |
+| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | Portable single exe, run without installing |
+| `SkillDock-Browser-vX.Y.Z-Setup.exe` | Browser edition installer (opens UI in your system browser) |
 
-- 支持 Windows 10 / 11 64 位，**不需要 Python、不需要联网**。
-- 每个版本都有独立 Release，历史版本可回退下载。
-- 校验：每个 Release 附 `SHA256.txt`，可用 `certutil -hashfile <文件> SHA256` 核对。
+- Windows 10 / 11 64-bit, **no Python and no internet required**.
+- Every release is versioned; older builds stay downloadable.
+- Each Release includes `SHA256.txt` — verify with `certutil -hashfile <file> SHA256`.
 
-## 检查更新
+## Auto update
 
-软件内置更新入口：**设置 → 安装信息与下载目录 → 检查更新**。
-点击后会向本仓库的 GitHub Releases API 查询最新版本：
-
-- 有新版本：显示「发现新版本」并给出「前往下载」按钮（打开最新 Release 页）。
-- 已是最新：显示「已是最新版本」。
-- 离线 / 网络异常：显示可读的错误提示，不影响软件正常使用。
-
-桌面版设置里还有「启动时检查更新」开关（默认开启）。
+Built-in updater: **Settings → Installation & Downloads → Check for updates**. It queries this repo's GitHub Releases API and offers a "Go to download" button when a newer version exists. Desktop edition also has a "Check updates on startup" toggle (on by default).
 
 ---
 
-## 从源码运行
+## Run from source
 
-需要 Python 3.9+（已在 3.13 验证）：
+Python 3.9+ (verified on 3.13):
 
 ```bash
 git clone https://github.com/zztxing/skilldock.git
 cd skilldock
-python server.py                # 默认端口 8765，自动打开浏览器
-python server.py --port 9000    # 指定端口
-python server.py --no-browser   # 不自动开浏览器
+python server.py                 # port 8765, opens browser
+python server.py --port 9000     # custom port
+python server.py --no-browser    # don't open a browser
 ```
 
-浏览器打开 `http://127.0.0.1:8765/`。服务只监听 `127.0.0.1`，不对外暴露。按 `Ctrl+C` 停止；端口被占用会自动顺延。
+Open `http://127.0.0.1:8765/`. The server binds to `127.0.0.1` only. `Ctrl+C` to stop; busy ports auto-increment.
 
-## 从源码构建 exe
+## Build the exe
 
-构建依赖已放在 `_build/deps`（不污染系统 Python）。**每次发布前先递增版本号**：
+Build dependencies are vendored in `_build/deps`. **Bump the version before every release**:
 
 ```bash
-python _build/bump_version.py            # 补丁号 +1；也支持 minor/major/X.Y.Z
-python _build/make_logo.py               # 生成 Logo 与版本资源（需 Pillow）
-python _build/build.py                   # 浏览器版：主程序 + 安装向导（需 PyInstaller）
-python _build/package.py                 # 组装浏览器版发行包
-cd _build/desktop && python build_all.py # 桌面版：后端 + 便携版 + 安装版（需 Electron）
-python package_desktop.py                # 组装桌面版发行包
+python _build/bump_version.py            # patch +1; also minor/major/X.Y.Z
+python _build/gen_i18n.py                # regenerate static/i18n.js (en + zh-TW)
+python _build/make_logo.py               # logo & version resources (Pillow)
+python _build/build.py                   # browser edition exe + installer (PyInstaller)
+python _build/package.py                 # assemble browser release folder
+cd _build/desktop && python build_all.py # desktop edition: backend + portable + setup (Electron)
+python package_desktop.py                # assemble desktop release folder
 ```
 
-版本号唯一数据源是根目录 `VERSION.json`，其余脚本、前端、exe 属性、发行包命名全部自动同步。
+`VERSION.json` is the single source of truth; scripts, frontend, exe metadata and package names all derive from it.
 
 ---
 
-## 核心功能
+## Features
 
-### 查看
-- 扫描所有已配置智能体的 Skill 目录，解析 `SKILL.md` frontmatter（`name` / `description` / `category` / `version` / `author` 等）。
-- 自动归类到 10 个中文分类；总览页有分类环形图、智能体接入条、统计卡与最近操作。
-- 技能库支持按分类 / 智能体 / 关键词筛选与四种排序；点卡片看详情、文件清单与 `SKILL.md` 原文。
+### View
+- Scans configured agent skill folders and parses `SKILL.md` frontmatter (`name`, `description`, `category`, `version`, `author`, …).
+- Auto-classifies into 10 categories; Overview shows a donut chart, agent strip, stat cards and recent activity.
+- Library supports category / agent / keyword filters and four sort modes; open a card for details, file list and raw `SKILL.md`.
 
-### 管理
-- **推送**：把 Skill 复制到另一个智能体目录，或把卡片拖到左侧投递区。
-- **移除**：移到回收站（`data/backup/`），可恢复或永久删除；只读目录禁止删除。
-- **安装**：本地文件夹、本地 ZIP、远程 ZIP 链接；自动定位含 `SKILL.md` 的根目录，校验 ZIP 路径遍历。
-- **智能体配置**：修改适配器路径、设默认目标、创建缺失目录、扫描未接管目录。
+### Manage
+- **Push**: copy a skill into another agent, or drop its card onto the target zone.
+- **Remove**: moves to a local Recycle Bin (`data/backup/`), restorable or permanently deletable; read-only folders can't be deleted.
+- **Install**: local folder, local ZIP or remote ZIP URL; auto-detects the `SKILL.md` root and validates ZIP paths.
+- **Agent config**: edit adapter paths, set a default target, create missing folders, scan unmanaged folders.
 
-### 查找
-- 对接 SkillHub 公开接口搜索 / 下载技能。
-- GitHub 仓库搜索，一键下载安装。
-- 网络不可用时降级到内置精选资源；也支持直接粘贴远程 ZIP 链接。
+### Discover
+- Searches the public SkillHub API and GitHub repositories; one-click download & install.
+- Falls back to built-in featured resources when offline; also accepts a raw remote ZIP URL.
 
 ---
 
-## 目录结构
+## Project structure
 
 ```
 SkillDock/
-├── server.py            # 本地服务：扫描/解析/管理/网络源，全部标准库
-├── agents.json          # 智能体适配器配置
-├── start.bat            # 一键启动
-├── VERSION.json         # 版本号唯一数据源
-├── logo.ico / logo.png  # 品牌图标（沐风Design）
-├── assets/              # Logo 源件 ICO / PNG / SVG
+├── server.py            # local HTTP service: scan/parse/manage/network, stdlib only
+├── agents.json          # agent adapter config
+├── start.bat            # one-click start
+├── VERSION.json         # single source of truth for version
+├── logo.ico / logo.png  # brand icon (Mufeng Design)
+├── assets/              # logo sources ICO / PNG / SVG
 ├── static/
-│   ├── index.html / app.css / app.js / favicon.svg
-│   └── icons/           # 各智能体官方图标
-├── _build/              # exe 构建脚本
-└── data/                # 运行时数据（自动生成，不入仓库）
+│   ├── index.html / app.css / app.js / i18n.js / favicon.svg
+│   └── icons/           # official agent icons
+├── _build/              # exe build scripts (incl. gen_i18n.py)
+└── data/                # runtime data (generated, not committed)
 ```
 
-## 适配器怎么加
+## Add an adapter
 
-编辑 `agents.json` 的 `agents` 数组，或在界面「智能体」页改路径。字段：
+Edit the `agents` array in `agents.json`, or change paths in the Agents page. Fields:
 
-| 字段 | 说明 |
+| Field | Meaning |
 |---|---|
-| `id` | 唯一标识 |
-| `name` / `badge` / `color` / `color2` | 显示名、徽章字母、渐变色 |
-| `icon` | 图标路径（`/icons/xxx.svg`） |
-| `featured` | 是否显示在总览的智能体横条 |
-| `paths` | 要扫描的 skill 根目录列表，支持 `~` 开头 |
-| `install_to` | 安装 / 推送的默认落点 |
-| `readonly_paths` | 只读目录：可查看、可向外推送，但禁止删除 |
+| `id` | Unique identifier |
+| `name` / `badge` / `color` / `color2` | Display name, badge letter, gradient colors |
+| `icon` | Icon path (`/icons/xxx.svg`) |
+| `featured` | Show in the Overview agent strip |
+| `paths` | Skill root folders to scan, `~` allowed |
+| `install_to` | Default install / push destination |
+| `readonly_paths` | Read-only: view and push from, but never delete |
 
 ---
 
-## 安全与隐私
+## Security & privacy
 
-- 服务只监听 `127.0.0.1`，不对外暴露；路径穿越有校验。
-- 本地技能数据、配置、日志全部留在本机，不上传。
-- 唯一联网场景：搜索 / 安装网络技能、检查 GitHub 更新（仅读取 Release 信息）。
+- Server listens on `127.0.0.1` only; path traversal is validated.
+- Skill data, config and logs stay on your machine.
+- Network is used only for searching / installing online skills and checking GitHub updates (read-only release metadata).
 
-## 许可证
+## License
 
-MIT License，详见 [LICENSE](LICENSE)。
+MIT — see [LICENSE](LICENSE).

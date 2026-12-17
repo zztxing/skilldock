@@ -36,7 +36,7 @@ def sync_frontend():
     """构建前把源码 static/ 同步到 Electron 的 app/ 副本，确保前端改动进入 exe。"""
     src = ROOT / "static"
     dst = HERE / "app"
-    for name in ("index.html", "app.js", "app.css", "favicon.svg"):
+    for name in ("index.html", "app.js", "i18n.js", "app.css", "favicon.svg"):
         s = src / name
         if s.exists():
             shutil.copy2(s, dst / name)
