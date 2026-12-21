@@ -1,7 +1,7 @@
 # SkillDock User Guide
 
 > Local Skill Console · bring the skills scattered across your AI agents into one place.
-> Designed by **Mufeng Design** · Current version v2.5.0
+> Designed by **Mufeng Design** · Current version v2.6.0
 > 中文版：[使用指南](使用指南.md)
 
 SkillDock is a desktop app that runs **entirely on your machine** — it works offline and never uploads your skill data. It unifies skills from WorkBuddy, Gemini, Claude, Cursor, Qoder, ChatGPT and more: scan, classify, search, **drag-and-drop push across agents**, remove, and install from the web. The interface is available in Simplified Chinese / English / Traditional Chinese.
@@ -162,7 +162,9 @@ Click the moon icon in the top bar to switch themes. Cards, donut chart, drag hi
 
 ## 9. Quick start
 
-1. Download the latest installer from [Releases](https://github.com/zztxing/skilldock/releases/latest) (desktop edition recommended: `SkillDock-Desktop-vX.Y.Z-Setup.exe`).
+1. Download the latest build from [Releases](https://github.com/zztxing/skilldock/releases/latest):
+   - **Windows**: `SkillDock-Desktop-v2.6.0-Setup.exe` (recommended) or `-Portable.exe`.
+   - **macOS (Apple Silicon)**: `SkillDock-2.6.0-macOS-arm64.zip` — unzip, drag `SkillDock.app` into Applications. On first launch, Control-click the app → Open (or run `xattr -cr /Applications/SkillDock.app`) to pass Gatekeeper.
 2. Install, or just run the portable build.
 3. First launch auto-scans your agents' skill folders.
 4. Search / filter in **Library**; open a card for details.

@@ -151,7 +151,8 @@ function renderMeta(m) {
   $('#appVerTag').textContent = 'v' + v;
   $('#aboutVer').textContent = 'v' + v;
   if ($('#aboutVerBy')) $('#aboutVerBy').textContent = 'v' + v;
-  $('#metaVersion').textContent = (m.name || 'SkillDock') + ' v' + v + (m.frozen ? ' · EXE 安装版' : ' · 源码运行');
+  const buildTag = m.platform === 'darwin' ? ' · macOS 桌面版' : (m.frozen ? ' · EXE 安装版' : ' · 源码运行');
+  $('#metaVersion').textContent = (m.name || 'SkillDock') + ' v' + v + buildTag;
   $('#metaBuild').textContent = 'build ' + (m.build || '—');
   $('#metaInstall').textContent = m.installDir || '—';
   $('#metaInstall').title = m.installDir || '';

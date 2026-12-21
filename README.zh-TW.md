@@ -4,7 +4,7 @@
 
 > 一個跑在本機的 AI 智能體技能（Skill）管理軟件。把分散在各個智能體裏的技能目錄統一接進一個界面：查看、分類、推送、卸載，以及從網絡搜索並一鍵安裝。
 >
-> **零依賴**：後端只用 Python 標準庫，前端是原生 HTML/CSS/JS，不聯網上傳任何本地數據。
+> **支援 Windows 10/11 64 位與 macOS 12+ Apple Silicon（M1/M2/M3/M4）**。兩個平臺均爲自包含原生應用，無需 Python、Node.js 或瀏覽器；離線可用，不聯網上傳任何本地數據。界面支援簡體中文 / English / 繁體中文（設置裏隨時切換）。
 >
 > ✦ 由 **沐風Design** 設計
 
@@ -36,15 +36,24 @@
 
 到 [Releases 頁面](../../releases/latest) 下載最新版，選擇其一：
 
-| 文件 | 說明 |
-|---|---|
-| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | **獨立桌面軟件**，雙擊安裝，帶原生窗口（推薦） |
-| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | 免安裝單文件 exe，雙擊即用 |
-| `SkillDock-Browser-vX.Y.Z-Setup.exe` | 瀏覽器版安裝嚮導（用系統瀏覽器打開界面） |
+| 文件 | 平臺 | 說明 |
+|---|---|---|
+| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | Windows 10/11 64 位 | **獨立桌面軟件**，雙擊安裝，帶原生窗口（推薦） |
+| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | Windows 10/11 64 位 | 免安裝單文件 exe，雙擊即用 |
+| `SkillDock-Browser-vX.Y.Z-Setup.exe` | Windows 10/11 64 位 | 瀏覽器版安裝嚮導（用系統瀏覽器打開界面） |
+| `SkillDock-vX.Y.Z-macOS-arm64.zip` | macOS 12+ Apple Silicon | **原生 Mac 應用**（M1/M2/M3/M4），自包含 `.app` |
 
-- 支持 Windows 10 / 11 64 位，**不需要 Python、不需要聯網**。
+- 兩個平臺都**不需要 Python、不需要 Node.js、不需要聯網**。
 - 每個版本都有獨立 Release，歷史版本可回退下載。
-- 校驗：每個 Release 附 `SHA256.txt`，可用 `certutil -hashfile <文件> SHA256` 覈對。
+- 校驗：每個 Release 附 `SHA256.txt`，Windows 用 `certutil -hashfile <文件> SHA256`，macOS 用 `shasum -a 256 <文件>`。
+
+### macOS 安裝（Apple Silicon）
+
+1. 下載 `SkillDock-2.6.0-macOS-arm64.zip` 並解壓。
+2. 把 `SkillDock.app` 拖進「应用程序」（也可下載 Release 裏的 `install-macOS.command` 雙擊自動下載並安裝）。
+3. 首次打開若提示「來自身份不明的開發者」：按住 **Control 點擊 `SkillDock.app` → 打開**，或終端執行 `xattr -cr /Applications/SkillDock.app`。未簽名開源應用屬正常提示。
+
+macOS 版內置零依賴 Node.js 後端，原生選單欄、託盤圖標、登錄項自啓，數據存於 `~/Library/Application Support/SkillDock/`。
 
 ## 檢查更新
 

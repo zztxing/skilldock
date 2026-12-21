@@ -24,6 +24,10 @@ _build/desktop/dist/
 _build/desktop/build/
 _build/desktop/backend/
 _build/desktop/install_test/
+_build/macos/cache/
+_build/macos/asar_stage/
+_build/macos/app/
+_build/macos/app.asar
 _build/*.png
 
 # 系统 / 编辑器

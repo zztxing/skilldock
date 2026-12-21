@@ -1,0 +1,278 @@
+{
+  "_note": "每个适配器 = 一个智能体。paths 是要扫描的 skill 根目录，install_to 是安装/推送的默认落点。路径用正斜杠，~ 代表 macOS 用户主目录。",
+  "agents": [
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "badge": "W",
+      "color": "#5B7CFA",
+      "color2": "#8E6BFF",
+      "featured": true,
+      "desc": "主力工作台，用户级 Skill 生效目录",
+      "paths": [
+        "~/.workbuddy/skills"
+      ],
+      "install_to": "~/.workbuddy/skills",
+      "readonly_paths": [],
+      "icon": "/icons/workbuddy.svg"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "badge": "G",
+      "color": "#4285F4",
+      "color2": "#9B72FF",
+      "featured": true,
+      "desc": "Google Gemini CLI",
+      "paths": [
+        "~/.gemini/skills"
+      ],
+      "install_to": "~/.gemini/skills",
+      "readonly_paths": [],
+      "icon": "/icons/gemini.png"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "badge": "A",
+      "color": "#1A73E8",
+      "color2": "#00C2FF",
+      "featured": true,
+      "desc": "内置 Skill 为只读，推送可写入用户目录",
+      "paths": [
+        "~/.gemini/antigravity/builtin/skills",
+        "~/.gemini/antigravity/skills"
+      ],
+      "install_to": "~/.gemini/antigravity/skills",
+      "readonly_paths": [
+        "~/.gemini/antigravity/builtin/skills"
+      ],
+      "icon": "/icons/antigravity.png"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "badge": "C",
+      "color": "#D97757",
+      "color2": "#F2A65A",
+      "featured": true,
+      "desc": "Claude Code 用户级 Skill",
+      "paths": [
+        "~/.claude/skills"
+      ],
+      "install_to": "~/.claude/skills",
+      "readonly_paths": [],
+      "icon": "/icons/claude.svg"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder CN",
+      "badge": "Q",
+      "color": "#6D5EF8",
+      "color2": "#B06BFF",
+      "featured": true,
+      "desc": "Qoder 国内版",
+      "paths": [
+        "~/.qoder-cn/skills"
+      ],
+      "install_to": "~/.qoder-cn/skills",
+      "readonly_paths": [],
+      "icon": "/icons/qoder.png"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT / Codex",
+      "badge": "O",
+      "color": "#10A37F",
+      "color2": "#4BD6A8",
+      "featured": true,
+      "desc": "Codex CLI 用户级 Skill",
+      "paths": [
+        "~/.codex/skills"
+      ],
+      "install_to": "~/.codex/skills",
+      "readonly_paths": [],
+      "icon": "/icons/chatgpt.svg"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek Harness",
+      "badge": "D",
+      "color": "#4D6BFE",
+      "color2": "#7F9BFF",
+      "featured": true,
+      "desc": "DeepSeek Harness 本地 Skill 目录",
+      "paths": [
+        "~/.dsh/skills"
+      ],
+      "install_to": "~/.dsh/skills",
+      "readonly_paths": [],
+      "icon": "/icons/deepseek.png"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "badge": "H",
+      "color": "#2F3542",
+      "color2": "#6B7A99",
+      "featured": true,
+      "desc": "若路径不符，请在「智能体」页修改",
+      "paths": [
+        "~/.hermes/skills"
+      ],
+      "install_to": "~/.hermes/skills",
+      "readonly_paths": [],
+      "icon": "/icons/hermes.png"
+    },
+    {
+      "id": "qclaw",
+      "name": "QClaw",
+      "badge": "q",
+      "color": "#FF7A45",
+      "color2": "#FFB65C",
+      "featured": false,
+      "desc": "自动发现的本地 Skill 目录",
+      "paths": [
+        "~/.qclaw/skills"
+      ],
+      "install_to": "~/.qclaw/skills",
+      "readonly_paths": [],
+      "icon": "/icons/qclaw.svg"
+    },
+    {
+      "id": "agents",
+      "name": "Agents",
+      "badge": "a",
+      "color": "#00A9B7",
+      "color2": "#5AD8CF",
+      "featured": false,
+      "desc": "自动发现的本地 Skill 目录",
+      "paths": [
+        "~/.agents/skills"
+      ],
+      "install_to": "~/.agents/skills",
+      "readonly_paths": [],
+      "icon": "/icons/agents.svg"
+    },
+    {
+      "id": "hub",
+      "name": "Hub",
+      "badge": "h",
+      "color": "#7C5CFF",
+      "color2": "#C08BFF",
+      "featured": false,
+      "desc": "自动发现的本地 Skill 目录",
+      "paths": [
+        "~/.hub/skills"
+      ],
+      "install_to": "~/.hub/skills",
+      "readonly_paths": [],
+      "icon": "/icons/hub.svg"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "badge": "o",
+      "color": "#E8548C",
+      "color2": "#FF9CC0",
+      "featured": false,
+      "desc": "工作区级 Skill 目录",
+      "paths": [
+        "~/.openclaw/workspace/skills"
+      ],
+      "install_to": "~/.openclaw/workspace/skills",
+      "readonly_paths": [],
+      "icon": "/icons/openclaw.svg"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "badge": "C",
+      "icon": "/icons/cursor.svg",
+      "color": "#1E1E1E",
+      "color2": "#4B4B4B",
+      "featured": false,
+      "desc": "Cursor IDE 用户级 Skill（未安装，可一键创建目录）",
+      "paths": [
+        "~/.cursor/skills"
+      ],
+      "install_to": "~/.cursor/skills",
+      "readonly_paths": []
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "badge": "W",
+      "icon": "/icons/windsurf.svg",
+      "color": "#0F172A",
+      "color2": "#334155",
+      "featured": false,
+      "desc": "Windsurf / Codeium Skill 目录（未安装，可一键创建）",
+      "paths": [
+        "~/.codeium/windsurf/skills"
+      ],
+      "install_to": "~/.codeium/windsurf/skills",
+      "readonly_paths": []
+    },
+    {
+      "id": "trae",
+      "name": "TRAE",
+      "badge": "T",
+      "icon": "/icons/trae.svg",
+      "color": "#111827",
+      "color2": "#374151",
+      "featured": false,
+      "desc": "字节 TRAE IDE Skill 目录（未安装，可一键创建）",
+      "paths": [
+        "~/.trae/skills"
+      ],
+      "install_to": "~/.trae/skills",
+      "readonly_paths": []
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "badge": "C",
+      "icon": "/icons/cline.svg",
+      "color": "#3B3B48",
+      "color2": "#6B6B7B",
+      "featured": false,
+      "desc": "VS Code Cline 插件 Skill 目录（未安装，可一键创建）",
+      "paths": [
+        "~/.cline/skills"
+      ],
+      "install_to": "~/.cline/skills",
+      "readonly_paths": []
+    },
+    {
+      "id": "githubcopilot",
+      "name": "GitHub Copilot",
+      "badge": "G",
+      "icon": "/icons/githubcopilot.svg",
+      "color": "#24292F",
+      "color2": "#4E575F",
+      "featured": false,
+      "desc": "GitHub Copilot 用户级 Skill 目录（未安装，可一键创建）",
+      "paths": [
+        "~/.copilot/skills"
+      ],
+      "install_to": "~/.copilot/skills",
+      "readonly_paths": []
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "badge": "A",
+      "icon": "/icons/amp.svg",
+      "color": "#7C3AED",
+      "color2": "#B06BFF",
+      "featured": false,
+      "desc": "Amp 编码智能体 Skill 目录（未安装，可一键创建）",
+      "paths": [
+        "~/.amp/skills"
+      ],
+      "install_to": "~/.amp/skills",
+      "readonly_paths": []
+    }
+  ]
+}

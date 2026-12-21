@@ -4,7 +4,7 @@
 
 > A desktop app that brings every AI agent's skills on your machine into one place. Scan, organize, search, push, remove and install skills — all locally, with nothing uploaded.
 >
-> **Zero dependencies**: Python standard-library backend + vanilla HTML/CSS/JS frontend. Works offline. Available in **Simplified Chinese / English / Traditional Chinese** (switch anytime in Settings).
+> **Works on Windows 10/11 (64-bit) and macOS 12+ (Apple Silicon / ARM64).** Both editions are self-contained native apps — no Python, no Node.js, no browser required. Works offline. Available in **Simplified Chinese / English / Traditional Chinese** (switch anytime in Settings).
 >
 > ✦ Designed by **Mufeng Design**
 
@@ -40,15 +40,24 @@ Switch interface language at **Settings → Appearance → Interface Language**:
 
 Grab the latest build from [Releases](../../releases/latest):
 
-| File | Description |
-|---|---|
-| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | **Standalone desktop app**, native window (recommended) |
-| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | Portable single exe, run without installing |
-| `SkillDock-Browser-vX.Y.Z-Setup.exe` | Browser edition installer (opens UI in your system browser) |
+| File | Platform | Description |
+|---|---|---|
+| `SkillDock-Desktop-vX.Y.Z-Setup.exe` | Windows 10/11 x64 | **Standalone desktop app**, native window (recommended) |
+| `SkillDock-Desktop-vX.Y.Z-Portable.exe` | Windows 10/11 x64 | Portable single exe, run without installing |
+| `SkillDock-Browser-vX.Y.Z-Setup.exe` | Windows 10/11 x64 | Browser edition installer (opens UI in your system browser) |
+| `SkillDock-vX.Y.Z-macOS-arm64.zip` | macOS 12+ Apple Silicon | **Native macOS `.app`** (M1/M2/M3/M4), self-contained |
 
-- Windows 10 / 11 64-bit, **no Python and no internet required**.
+- **No Python, no Node.js and no internet required** on either platform.
 - Every release is versioned; older builds stay downloadable.
-- Each Release includes `SHA256.txt` — verify with `certutil -hashfile <file> SHA256`.
+- Each Release includes `SHA256.txt` — verify with `certutil -hashfile <file> SHA256` (Windows) or `shasum -a 256 <file>` (macOS).
+
+### macOS installation (Apple Silicon)
+
+1. Download `SkillDock-2.6.0-macOS-arm64.zip` and unzip it.
+2. Drag `SkillDock.app` into **Applications**. (Or download `install-macOS.command` from the Release assets and double-click it to download & install automatically.)
+3. First launch: if macOS says the app is "from an unidentified developer", **Control-click `SkillDock.app` → Open**, or run `xattr -cr /Applications/SkillDock.app` in Terminal. This is expected for unsigned open-source apps.
+
+The macOS edition ships a zero-dependency Node.js backend bundled inside the app, with macOS-native menu bar, tray icon, login-item startup, and data stored in `~/Library/Application Support/SkillDock/`.
 
 ## Auto update
 
@@ -82,9 +91,10 @@ python _build/build.py                   # browser edition exe + installer (PyIn
 python _build/package.py                 # assemble browser release folder
 cd _build/desktop && python build_all.py # desktop edition: backend + portable + setup (Electron)
 python package_desktop.py                # assemble desktop release folder
+cd _build/macos && python build_macos.py # Apple Silicon .app + zip (cross-build from Windows or macOS)
 ```
 
-`VERSION.json` is the single source of truth; scripts, frontend, exe metadata and package names all derive from it.
+`VERSION.json` is the single source of truth; scripts, frontend, exe metadata and package names all derive from it. The macOS edition uses `_build/macos/backend.js` — a zero-dependency Node.js port of `server.py` — so the `.app` needs no Python runtime.
 
 ---
 
@@ -120,7 +130,7 @@ SkillDock/
 ├── static/
 │   ├── index.html / app.css / app.js / i18n.js / favicon.svg
 │   └── icons/           # official agent icons
-├── _build/              # exe build scripts (incl. gen_i18n.py)
+├── _build/              # build scripts (gen_i18n.py, desktop/, macos/)
 └── data/                # runtime data (generated, not committed)
 ```
 

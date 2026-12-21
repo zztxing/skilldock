@@ -1,0 +1,49 @@
+{
+  "name": "skilldock-macos",
+  "productName": "SkillDock",
+  "version": "2.6.0",
+  "description": "Local Skill Console for macOS (Apple Silicon)",
+  "author": "沐风",
+  "main": "main.js",
+  "build": {
+    "appId": "com.mufengdesign.skilldock",
+    "productName": "SkillDock",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "backend.js",
+      "app/**/*",
+      "assets/icon.icns"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.utilities",
+      "minimumSystemVersion": "12.0",
+      "identity": null,
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "artifactName": "SkillDock-${version}-macOS-arm64.${ext}"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  }
+}
