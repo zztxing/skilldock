@@ -55,6 +55,8 @@
 
 macOS 版內置零依賴 Node.js 後端，原生選單欄、託盤圖標、登錄項自啓，數據存於 `~/Library/Application Support/SkillDock/`。
 
+詳細的 macOS 安裝教學（Gatekeeper 放行、校驗、數據位置、常見問題）見 **[v2.6.0 發佈說明與 macOS 安裝教程](docs/发布说明-v2.6.0.md)**（English: [Release Notes & macOS Guide](docs/RELEASE-NOTES-v2.6.0.md)）。
+
 ## 檢查更新
 
 軟件內置更新入口：**設置 → 安裝信息與下載目錄 → 檢查更新**。

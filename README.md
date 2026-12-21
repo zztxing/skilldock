@@ -59,6 +59,8 @@ Grab the latest build from [Releases](../../releases/latest):
 
 The macOS edition ships a zero-dependency Node.js backend bundled inside the app, with macOS-native menu bar, tray icon, login-item startup, and data stored in `~/Library/Application Support/SkillDock/`.
 
+For detailed macOS setup (Gatekeeper, checksums, data locations, FAQ), see **[v2.6.0 Release Notes & macOS Installation Guide](docs/RELEASE-NOTES-v2.6.0.md)** (中文: [发布说明与 macOS 安装教程](docs/发布说明-v2.6.0.md)).
+
 ## Auto update
 
 Built-in updater: **Settings → Installation & Downloads → Check for updates**. It queries this repo's GitHub Releases API and offers a "Go to download" button when a newer version exists. Desktop edition also has a "Check updates on startup" toggle (on by default).
